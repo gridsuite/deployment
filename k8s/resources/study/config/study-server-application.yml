@@ -2,29 +2,20 @@
 gridsuite:
   services:
     state-estimation-server:
-      base-uri: http://state-estimation-server/
       optional: true
     pcc-min-server:
-      base-uri: http://pcc-min-server/
       optional: true
     dynamic-simulation-server:
-      base-uri: http://dynamic-simulation-server/
       optional: true
     dynamic-security-analysis-server:
-      base-uri: http://dynamic-security-analysis-server/
       optional: true
     dynamic-margin-calculation-server:
-      base-uri: http://dynamic-margin-calculation-server/
       optional: true
     security-analysis-server:
-      base-uri: http://security-analysis-server/
       optional: true
     sensitivity-analysis-server:
-      base-uri: http://sensitivity-analysis-server/
       optional: true
     shortcircuit-server:
-      base-uri: http://shortcircuit-server/
       optional: true
     voltage-init-server:
-      base-uri: http://voltage-init-server/
       optional: true
