@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monitor-pcc-min-worker-server
+  labels:
+    name: monitor-pcc-min-worker-server
+    version: "1"
+    app.kubernetes.io/component: gridsuite-springboot
+    gridsuite.org/springboot-with-rabbitmq: "true"
+    gridsuite.org/springboot-with-s3: "true"
+  annotations:
+    gridsuite.org/cpu: cpu-m
+    gridsuite.org/memory: memory-xl
+spec:
+  selector:
+    matchLabels:
+      name: monitor-pcc-min-worker-server
+  template:
+    metadata:
+      labels:
+        name: monitor-pcc-min-worker-server
+    spec:
+      containers:
+        - name: main
+          image: docker.io/gridsuite/monitor-worker-server:latest
+          volumeMounts:
+            - mountPath: /config/specific
+              name: monitor-pcc-min-worker-server-configmap-specific-volume
+            - mountPath: /home/powsybl/.itools
+              name: monitor-pcc-min-worker-server-itools-configmap-volume
+      volumes:
+        - name: monitor-pcc-min-worker-server-configmap-specific-volume
+          configMap:
+            name: monitor-pcc-min-worker-server-configmap-specific
+        - name: monitor-pcc-min-worker-server-itools-configmap-volume
+          configMap:
+            name: monitor-worker-server-itools-configmap
